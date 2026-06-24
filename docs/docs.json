@@ -84,11 +84,11 @@
       },
       {
         "label": "PyPI",
-        "href": "https://pypi.org/project/orxhestra/"
+        "href": "https://pypi.org/project/komma-orxhestra/"
       },
       {
         "type": "github",
-        "href": "https://github.com/NicolaiLassen/orxhestra"
+        "href": "https://github.com/ChristianIngwersen/orxhestra"
       }
     ],
     "primary": {
@@ -99,7 +99,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/NicolaiLassen/orxhestra",
+      "github": "https://github.com/ChristianIngwersen/orxhestra",
       "x": "https://x.com/orxhestra"
     }
   },

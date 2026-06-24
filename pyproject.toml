@@ -1,7 +1,7 @@
 [project]
-name = "orxhestra"
-version = "0.1.8"
-description = "Multi-Agent Orchestration Framework for Python"
+name = "komma-orxhestra"
+version = "0.1.8.post1"
+description = "Komma-maintained public fork of Orxhestra"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -71,9 +71,10 @@ all = [
 orx = "orxhestra.cli.app:main"
 
 [project.urls]
-Homepage = "https://github.com/NicolaiLassen/orxhestra"
-Repository = "https://github.com/NicolaiLassen/orxhestra"
-Issues = "https://github.com/NicolaiLassen/orxhestra/issues"
+Homepage = "https://github.com/ChristianIngwersen/orxhestra"
+Repository = "https://github.com/ChristianIngwersen/orxhestra"
+Issues = "https://github.com/ChristianIngwersen/orxhestra/issues"
+Upstream = "https://github.com/NicolaiLassen/orxhestra"
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -1,21 +1,77 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NicolaiLassen/orxhestra/main/assets/lockup_stacked.svg">
-    <img src="https://raw.githubusercontent.com/NicolaiLassen/orxhestra/main/assets/lockup_stacked_light.svg" width="240" alt="orxhestra logo">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChristianIngwersen/orxhestra/main/assets/lockup_stacked.svg">
+    <img src="https://raw.githubusercontent.com/ChristianIngwersen/orxhestra/main/assets/lockup_stacked_light.svg" width="240" alt="orxhestra logo">
   </picture>
 </p>
 
 <p align="center">
-  <strong>Multi-agent orchestration framework for Python — turn any agent setup into a CLI or server.</strong>
+  <strong>Komma-maintained public fork of Orxhestra.</strong>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/orxhestra/"><img src="https://img.shields.io/pypi/v/orxhestra" alt="PyPI"></a>
-  <a href="https://pypi.org/project/orxhestra/"><img src="https://img.shields.io/pypi/pyversions/orxhestra" alt="Python"></a>
-  <a href="https://github.com/NicolaiLassen/orxhestra/blob/main/LICENSE"><img src="https://img.shields.io/github/license/NicolaiLassen/orxhestra" alt="License"></a>
+  <a href="https://pypi.org/project/komma-orxhestra/"><img src="https://img.shields.io/pypi/v/komma-orxhestra" alt="PyPI"></a>
+  <a href="https://pypi.org/project/komma-orxhestra/"><img src="https://img.shields.io/pypi/pyversions/komma-orxhestra" alt="Python"></a>
+  <a href="https://github.com/ChristianIngwersen/orxhestra/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ChristianIngwersen/orxhestra" alt="License"></a>
 </p>
 
 <br>
+
+## About this fork
+
+This repository is a public Komma-maintained fork of [NicolaiLassen/orxhestra](https://github.com/NicolaiLassen/orxhestra), originally authored by Nicolai M. T. Lassen. It is not the official Orxhestra repository and is not maintained by, endorsed by, or affiliated with the upstream maintainer unless upstream states that explicitly.
+
+This fork exists to stage compatibility and production-hardening patches before they are either merged upstream or carried here as fork-specific behavior.
+
+### What changed and why
+
+The current fork release changes package identity and documentation only:
+
+- Distribution name: `komma-orxhestra`.
+- Import package: still `orxhestra`, so application imports remain source-compatible.
+- Package metadata and README badges now point at the public fork.
+- Fork notice and changelog make the relationship to upstream explicit.
+
+This is intentionally narrow. Runtime behavior is unchanged from upstream `orxhestra` `v0.1.8` until the production-hardening APIs are implemented and listed here.
+
+Planned fork-specific changes are:
+
+- Safe prompt templating to remove application monkey patches around literal braces.
+- Adjacency-safe replay to preserve provider message ordering for tool calls.
+- Session engine configuration for pgbouncer-safe database settings.
+- Public tool registration to remove private `_tools` mutation in applications.
+- Structured-output fallback controls to preserve raw answer parity and tracing.
+- Usage and trace hooks for billing and observability metadata.
+
+### Compatibility
+
+`komma-orxhestra` installs the `orxhestra` import package and cannot be installed beside upstream `orxhestra` in the same Python environment.
+
+Install commands using `pip install orxhestra` refer to the upstream PyPI package. Install this fork with:
+
+```bash
+pip install komma-orxhestra
+```
+
+Fork-only behavior should be additive unless a breaking change is explicitly called out in this README and release notes.
+
+### Attribution and license
+
+Orxhestra is licensed under Apache-2.0. This fork keeps the upstream license and copyright notices intact. See [LICENSE](LICENSE).
+
+Original project copyright: Copyright 2025 Nicolai M. T. Lassen.
+
+Changes made in this fork are maintained by the fork maintainers and are distributed under the same Apache-2.0 license unless a file states otherwise. The Apache-2.0 license does not grant trademark rights, so names, logos, and project identity should be used only to describe the origin of the work and this fork relationship.
+
+No upstream `NOTICE` file was present when this section was added. If upstream adds one later, this fork should retain and distribute it as required by Apache-2.0.
+
+### Fork changelog
+
+- `0.1.8.post1`: rename the distribution to `komma-orxhestra`, update package metadata, and add this public fork notice. No runtime behavior changes relative to upstream `NicolaiLassen/orxhestra@73d5e1e` (`v0.1.8`).
+
+## Upstream Orxhestra README
+
+The rest of this document is the upstream README with install commands adjusted where they refer to this fork.
 
 Compose multi-agent AI systems with async event streaming, agent hierarchies, and built-in support for MCP and A2A protocols.
 
@@ -26,7 +82,7 @@ Turn any `orx.yaml` agent setup into an interactive terminal agent. Ships with a
 > **Looking for a full-featured coding agent?** Check out [orxhestra-code](https://github.com/NicolaiLassen/orxhestra-code) — an enhanced coding agent built on orxhestra with permissions, multi-file editing, and project-aware context.
 
 ```bash
-pip install orxhestra[cli,openai]
+pip install komma-orxhestra[cli,openai]
 orx
 ```
 
@@ -117,9 +173,9 @@ See [Composer → Identity, trust, and attestation](https://docs.orxhestra.com/c
 ## Quickstart (SDK)
 
 ```bash
-pip install orxhestra
+pip install komma-orxhestra
 # or
-uv add orxhestra
+uv add komma-orxhestra
 ```
 
 ```python
@@ -139,10 +195,10 @@ for event in response:
 ```
 
 > [!TIP]
-> For persistent database sessions, install the database extra: `pip install orxhestra[database]`
+> For persistent database sessions, install the database extra: `pip install komma-orxhestra[database]`
 
 > [!TIP]
-> For full documentation, guides, and API reference, visit [docs.orxhestra.com](https://docs.orxhestra.com).
+> For upstream documentation, guides, and API reference, visit [docs.orxhestra.com](https://docs.orxhestra.com).
 
 ## Features
 
