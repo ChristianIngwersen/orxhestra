@@ -1,18 +1,61 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NicolaiLassen/orxhestra/main/assets/logo_text_bottom.svg" width="400" alt="orxhestra logo">
+  <img src="https://raw.githubusercontent.com/ChristianIngwersen/orxhestra/main/assets/logo_text_bottom.svg" width="400" alt="orxhestra logo">
 </p>
 
 <p align="center">
-  <strong>Multi-agent orchestration framework for Python — turn any agent setup into a CLI or server.</strong>
+  <strong>Komma-maintained public fork of Orxhestra.</strong>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/orxhestra/"><img src="https://img.shields.io/pypi/v/orxhestra" alt="PyPI"></a>
-  <a href="https://pypi.org/project/orxhestra/"><img src="https://img.shields.io/pypi/pyversions/orxhestra" alt="Python"></a>
-  <a href="https://github.com/NicolaiLassen/orxhestra/blob/main/LICENSE"><img src="https://img.shields.io/github/license/NicolaiLassen/orxhestra" alt="License"></a>
+  <a href="https://pypi.org/project/komma-orxhestra/"><img src="https://img.shields.io/pypi/v/komma-orxhestra" alt="PyPI"></a>
+  <a href="https://pypi.org/project/komma-orxhestra/"><img src="https://img.shields.io/pypi/pyversions/komma-orxhestra" alt="Python"></a>
+  <a href="https://github.com/ChristianIngwersen/orxhestra/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ChristianIngwersen/orxhestra" alt="License"></a>
 </p>
 
 <br>
+
+## About this fork
+
+This repository is a public Komma-maintained fork of [NicolaiLassen/orxhestra](https://github.com/NicolaiLassen/orxhestra), originally authored by Nicolai M. T. Lassen. It is not the official Orxhestra repository and is not maintained by, endorsed by, or affiliated with the upstream maintainer unless upstream states that explicitly.
+
+This fork exists to stage compatibility and production-hardening patches before they are either merged upstream or carried here as fork-specific behavior.
+
+### What changed and why
+
+The current `0.0.16.post1` release changes package identity and documentation only:
+
+- Distribution name: `komma-orxhestra`.
+- Import package: still `orxhestra`, so application imports remain source-compatible.
+- Package metadata and README badges now point at the public fork.
+- Fork notice and changelog make the relationship to upstream explicit.
+
+This release is intentionally narrow. Runtime behavior is unchanged from upstream `orxhestra` `v0.0.16`, which lets applications switch package source before upgrading Orxhestra runtime behavior.
+
+### Compatibility
+
+`komma-orxhestra` installs the `orxhestra` import package and cannot be installed beside upstream `orxhestra` in the same Python environment.
+
+Install commands using `pip install orxhestra` refer to the upstream PyPI package. Install this fork with:
+
+```bash
+pip install komma-orxhestra
+```
+
+### Attribution and license
+
+Orxhestra is licensed under Apache-2.0. This fork keeps the upstream license and copyright notices intact. See [LICENSE](LICENSE).
+
+Original project copyright: Copyright 2025 Nicolai M. T. Lassen.
+
+No upstream `NOTICE` file was present when this section was added. If upstream adds one later, this fork should retain and distribute it as required by Apache-2.0.
+
+### Fork changelog
+
+- `0.0.16.post1`: rename the distribution to `komma-orxhestra`, update package metadata, and add this public fork notice. No runtime behavior changes relative to upstream `v0.0.16`.
+
+## Upstream Orxhestra README
+
+The rest of this document is the upstream README with install commands adjusted where they refer to this fork.
 
 Compose multi-agent AI systems with async event streaming, agent hierarchies, and built-in support for MCP and A2A protocols.
 
@@ -21,7 +64,7 @@ Compose multi-agent AI systems with async event streaming, agent hierarchies, an
 Turn any `orx.yaml` agent setup into an interactive terminal agent. Ships with a coding agent out of the box — or compose your own.
 
 ```bash
-pip install orxhestra[cli,openai]
+pip install komma-orxhestra[cli,openai]
 orx
 ```
 
@@ -88,9 +131,9 @@ orx orx.yaml --serve -p 9000      # start as A2A server
 ## Quickstart (SDK)
 
 ```bash
-pip install orxhestra
+pip install komma-orxhestra
 # or
-uv add orxhestra
+uv add komma-orxhestra
 ```
 
 ```python
@@ -110,7 +153,7 @@ for event in response:
 ```
 
 > [!TIP]
-> For full documentation, guides, and API reference, visit [docs.orxhestra.com](https://docs.orxhestra.com).
+> For upstream documentation, guides, and API reference, visit [docs.orxhestra.com](https://docs.orxhestra.com).
 
 ## Features
 
