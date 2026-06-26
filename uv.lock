@@ -2200,7 +2200,7 @@ wheels = [
 
 [[package]]
 name = "komma-orxhestra"
-version = "0.1.8.post1"
+version = "0.1.8.post2"
 source = { editable = "." }
 dependencies = [
     { name = "langchain" },

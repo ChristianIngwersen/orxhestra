@@ -25,19 +25,22 @@ This fork exists to stage compatibility and production-hardening patches before 
 
 ### What changed and why
 
-The current fork release changes package identity and documentation only:
+The current fork release changes package identity and carries two production
+hardening patches used by Komma:
 
 - Distribution name: `komma-orxhestra`.
 - Import package: still `orxhestra`, so application imports remain source-compatible.
 - Package metadata and README badges now point at the public fork.
 - Fork notice and changelog make the relationship to upstream explicit.
-
-This is intentionally narrow. Runtime behavior is unchanged from upstream `orxhestra` `v0.1.8` until the production-hardening APIs are implemented and listed here.
+- Safe prompt templating falls back to the raw prompt when literal braces make
+  `str.format_map` reject otherwise valid system instructions.
+- History replay keeps each `tool_result` immediately after its owning
+  `tool_use` message and drops orphan tool results. This avoids provider
+  rejection when concurrent turns interleave persisted user messages with tool
+  responses.
 
 Planned fork-specific changes are:
 
-- Safe prompt templating to remove application monkey patches around literal braces.
-- Adjacency-safe replay to preserve provider message ordering for tool calls.
 - Session engine configuration for pgbouncer-safe database settings.
 - Public tool registration to remove private `_tools` mutation in applications.
 - Structured-output fallback controls to preserve raw answer parity and tracing.
@@ -67,6 +70,9 @@ No upstream `NOTICE` file was present when this section was added. If upstream a
 
 ### Fork changelog
 
+- `0.1.8.post2`: add safe prompt templating and adjacency-safe tool replay in
+  `MessageBuilder`, allowing Komma apps to remove local Orxhestra monkey
+  patches while preserving upstream `v0.1.8` APIs.
 - `0.1.8.post1`: rename the distribution to `komma-orxhestra`, update package metadata, and add this public fork notice. No runtime behavior changes relative to upstream `NicolaiLassen/orxhestra@73d5e1e` (`v0.1.8`).
 
 ## Upstream Orxhestra README

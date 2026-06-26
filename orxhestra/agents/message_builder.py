@@ -8,6 +8,7 @@ conversation history sent to the LLM on each turn.
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING, Any
 
@@ -26,6 +27,8 @@ from orxhestra.events.filters import apply_compaction, should_include_event
 if TYPE_CHECKING:
     from orxhestra.agents.invocation_context import InvocationContext
     from orxhestra.events.event import Event
+
+logger = logging.getLogger(__name__)
 
 # Type alias for instruction providers — uses a string forward reference
 # because InvocationContext is behind TYPE_CHECKING.
@@ -100,7 +103,8 @@ def _build_previous_context(
 
 
 def _truncate_tool_message(
-    msg: ToolMessage, max_chars: int = _TOOL_RESPONSE_MAX_CHARS,
+    msg: ToolMessage,
+    max_chars: int = _TOOL_RESPONSE_MAX_CHARS,
 ) -> ToolMessage:
     """Truncate a ToolMessage if its content exceeds the limit.
 
@@ -202,7 +206,13 @@ class MessageBuilder:
                 def __missing__(self, key: str) -> str:
                     return "{" + key + "}"
 
-            prompt = prompt.format_map(_DefaultDict(ctx.state))
+            try:
+                prompt = prompt.format_map(_DefaultDict(ctx.state))
+            except (ValueError, IndexError, KeyError):
+                logger.warning(
+                    "Prompt formatting failed for message builder; using raw prompt.",
+                    exc_info=True,
+                )
 
         if self._output_schema is not None:
             parser = PydanticOutputParser(pydantic_object=self._output_schema)
@@ -211,7 +221,9 @@ class MessageBuilder:
         return prompt
 
     async def build_conversation_history(
-        self, ctx: InvocationContext, input_text: str,
+        self,
+        ctx: InvocationContext,
+        input_text: str,
     ) -> tuple[str, list[BaseMessage]]:
         """Build the system prompt and full message list for the LLM.
 
@@ -281,8 +293,23 @@ class MessageBuilder:
                     if tr.tool_call_id:
                         responded_ids.add(tr.tool_call_id)
 
-        # 3. Convert to messages with visibility filtering
+        # 3. Collect visible tool responses first so they can be attached next
+        # to their owning tool calls regardless of persisted event order.
+        tool_responses: dict[str, ToolMessage] = {}
+        for event in events:
+            if not should_include_event(event):
+                continue
+            if event.type == EventType.TOOL_RESPONSE:
+                msg = _truncate_tool_message(
+                    event.to_langchain_message(),
+                    self.tool_response_max_chars,
+                )
+                if msg.tool_call_id and msg.tool_call_id not in tool_responses:
+                    tool_responses[msg.tool_call_id] = msg
+
+        # 4. Convert to messages with visibility filtering.
         messages: list[BaseMessage] = []
+        placed_response_ids: set[str] = set()
         for event in events:
             if not should_include_event(event):
                 continue
@@ -294,15 +321,16 @@ class MessageBuilder:
                         {"id": tc.tool_call_id, "name": tc.tool_name, "args": tc.args}
                         for tc in event.tool_calls
                         if tc.tool_call_id in responded_ids
+                        and tc.tool_call_id in tool_responses
+                        and tc.tool_call_id not in placed_response_ids
                     ]
                     if paired:
                         messages.append(AIMessage(content="", tool_calls=paired))
+                        messages.extend(tool_responses[call["id"]] for call in paired)
+                        placed_response_ids.update(call["id"] for call in paired)
                 elif event.text:
                     messages.append(event.to_langchain_message())
             elif event.type == EventType.TOOL_RESPONSE:
-                msg = event.to_langchain_message()
-                messages.append(
-                    _truncate_tool_message(msg, self.tool_response_max_chars)
-                )
+                continue
 
         return messages

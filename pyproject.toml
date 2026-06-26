@@ -1,6 +1,6 @@
 [project]
 name = "komma-orxhestra"
-version = "0.1.8.post1"
+version = "0.1.8.post2"
 description = "Komma-maintained public fork of Orxhestra"
 readme = "README.md"
 requires-python = ">=3.10"
